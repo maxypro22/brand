@@ -60,3 +60,4 @@ public/
 
 - Product imagery uses inline SVG placeholders; swap in real photography as needed.
 - Fonts (Playfair Display, Jost, Amiri) load from Google Fonts.
+"# brand" 
