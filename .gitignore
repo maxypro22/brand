@@ -1,0 +1,37 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# next.js
+/.next
+/out
+/build
+next-env.d.ts
+
+# production
+/dist
+
+# vercel
+.vercel
+
+# misc / os
+.DS_Store
+Thumbs.db
+*.pem
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# env
+.env
+.env*.local
+
+# editor / tooling
+.claude
+.vscode
+.idea
+
+# local reference copies (original static HTML — not part of the app)
+/_reference

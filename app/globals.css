@@ -1,0 +1,212 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   BASE
+   ============================================================ */
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply font-body text-ink bg-white font-light antialiased; line-height: 1.6; }
+}
+
+:root {
+  --ease-out: cubic-bezier(.22,.61,.36,1);
+  --ease-inout: cubic-bezier(.65,.05,.36,1);
+  --nav-h: 96px;
+}
+
+/* ============================================================
+   REUSABLE COMPONENT CLASSES (Tailwind @apply)
+   ============================================================ */
+@layer components {
+  .container-x { @apply w-full max-w-container mx-auto; padding-inline: clamp(18px,4vw,48px); }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center px-6 py-3.5 border border-linedark text-sm text-ink bg-transparent;
+    transition: background .25s var(--ease-out), color .25s var(--ease-out);
+  }
+  .btn-outline:hover { @apply bg-black text-white; }
+
+  .btn-dark {
+    @apply inline-flex items-center justify-center w-full px-5 py-3.5 bg-black text-white text-sm tracking-wide;
+    transition: background .25s;
+  }
+  .btn-dark:hover { @apply bg-neutral-800; }
+
+  .eyebrow {
+    @apply font-heading italic text-center text-faint;
+    font-size: 15px; letter-spacing: 8px; font-weight: 400;
+  }
+  .sec-title {
+    @apply font-heading text-center font-medium text-ink;
+    font-size: clamp(28px,3.4vw,42px); letter-spacing: 1px; line-height: 1.15;
+  }
+  .sec-title .bold { @apply font-bold; }
+  .sec-title .light { @apply font-normal text-muted; }
+}
+
+/* gradient heading text ("NOVELTIES") */
+.grad-text {
+  background: linear-gradient(90deg,#6f6f6f 0%,#b8975a 60%,#9a9a9a 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  font-weight: 400;
+}
+
+/* ============================================================
+   SCROLL REVEAL
+   ============================================================ */
+[data-reveal] {
+  opacity: 0; transform: translateY(38px);
+  transition: opacity .9s var(--ease-out), transform .9s var(--ease-out);
+}
+[data-reveal].is-in { opacity: 1; transform: none; }
+
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+.nav {
+  position: fixed; inset: 0 0 auto 0; z-index: 1000; height: var(--nav-h);
+  display: flex; align-items: center; color: #fff;
+  transition: background .45s var(--ease-out), height .45s var(--ease-out), box-shadow .45s;
+  background: linear-gradient(to bottom, rgba(0,0,0,.55), rgba(0,0,0,0));
+}
+.nav.solid { background: #000; height: 74px; box-shadow: 0 2px 24px rgba(0,0,0,.28); }
+.nav.static-solid { position: sticky; background: #000; box-shadow: none; }
+
+.menu-link { position: relative; }
+.menu-link::after {
+  content: ""; position: absolute; left: 0; top: -6px; width: 100%; height: 2px; background: #fff;
+  transform: scaleX(0); transform-origin: left; transition: transform .25s var(--ease-out);
+}
+.menu-item:hover .menu-link::after,
+.menu-item.active .menu-link::after { transform: scaleX(1); }
+
+.dropdown {
+  position: absolute; top: calc(100% + 16px); left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  min-width: 250px; background: #000; padding: 22px 0;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .25s var(--ease-out), transform .25s var(--ease-out);
+}
+.menu-item:hover .dropdown { opacity: 1; visibility: visible; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+.dropdown a {
+  display: block; padding: 11px 34px; font-size: 13px; letter-spacing: 1.4px;
+  color: #e8e8e8; text-transform: uppercase; transition: padding-left .25s, color .25s;
+}
+.dropdown a:hover { color: #fff; padding-left: 40px; }
+
+.mobile-menu {
+  position: fixed; inset: 0; z-index: 1200; background: #000; color: #fff;
+  transform: translateX(100%); transition: transform .45s var(--ease-inout);
+  display: flex; flex-direction: column; padding: 100px 34px 40px;
+}
+.mobile-menu.open { transform: none; }
+.mobile-menu a { @apply font-heading; font-size: 24px; padding: 14px 0; border-bottom: 1px solid #1c1c1c; }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero-zoom { animation: heroZoom 14s ease-in-out infinite alternate; }
+@keyframes heroZoom { from { transform: scale(1); } to { transform: scale(1.08); } }
+.hero-vignette { background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,.55) 100%); }
+
+/* cinematic video hero */
+.hero-video { width: 100%; height: 100%; object-fit: cover; }
+.hero-kenburns { animation: heroKen 22s ease-in-out infinite alternate; will-change: transform; }
+@keyframes heroKen { from { transform: scale(1.02); } to { transform: scale(1.1); } }
+.hero-scrim-top { background: linear-gradient(to bottom, rgba(0,0,0,.65) 0%, rgba(0,0,0,0) 32%); }
+.hero-scrim-bottom { background: linear-gradient(to top, rgba(0,0,0,.78) 0%, rgba(0,0,0,.08) 42%, rgba(0,0,0,0) 70%); }
+.hero-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay; opacity: .06;
+}
+.hero-rise { opacity: 0; transform: translateY(26px); animation: heroRise 1s var(--ease-out) forwards; }
+@keyframes heroRise { to { opacity: 1; transform: none; } }
+.mouse { width: 22px; height: 36px; border: 1px solid rgba(255,255,255,.6); border-radius: 14px; position: relative; }
+.mouse::after {
+  content: ""; position: absolute; left: 50%; top: 7px; width: 3px; height: 7px; border-radius: 2px;
+  background: #fff; transform: translateX(-50%); animation: wheel 1.6s infinite;
+}
+@keyframes wheel { 0% { opacity: 0; transform: translate(-50%,0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%,12px); } }
+
+/* ============================================================
+   CAROUSEL ARROWS + PRODUCT CARD
+   ============================================================ */
+.car-arrow {
+  position: absolute; top: 42%; z-index: 5; width: 44px; height: 44px;
+  display: grid; place-items: center; color: #8a8a8a;
+  transition: color .25s, transform .25s;
+}
+.car-arrow:hover { color: #111; transform: scale(1.12); }
+.car-arrow svg { width: 26px; height: 26px; }
+.car-arrow.prev { left: 6px; } .car-arrow.next { right: 6px; }
+.car-arrow.swiper-button-disabled { opacity: .3; pointer-events: none; }
+
+.pcard .watch-svg { transition: transform .45s var(--ease-out); }
+.pcard:hover .watch-svg { transform: translateY(-8px) scale(1.03); }
+
+/* ============================================================
+   LINK BAND / STATEMENT BAND
+   ============================================================ */
+.linkband a { position: relative; }
+.linkband a::after {
+  content: ""; position: absolute; left: 0; bottom: -4px; width: 100%; height: 2px; background: #fff;
+  transform: scaleX(1); transition: transform .25s;
+}
+.linkband a:hover::after { transform: scaleX(0); }
+
+/* ============================================================
+   TECHNICAL SHOWCASE
+   ============================================================ */
+.smoke::before {
+  content: ""; position: absolute; width: 80%; height: 70%; left: 5%; top: 12%;
+  background: radial-gradient(closest-side, rgba(150,150,150,.55), rgba(150,150,150,0) 70%);
+  filter: blur(22px); animation: smoke 9s ease-in-out infinite alternate;
+}
+@keyframes smoke { from { transform: translate(-4%,0) scale(1); } to { transform: translate(6%,-3%) scale(1.12); } }
+.spec__label { position: absolute; font-size: 11px; color: #555; letter-spacing: .3px; white-space: nowrap; }
+.spec__label::before { content: ""; position: absolute; height: 1px; background: #b01818; }
+.spec__label.entry { top: 6%; right: -6%; }
+.spec__label.entry::before { width: 34px; right: 100%; top: 50%; }
+.spec__label.crown { top: 44%; right: -16%; color: #333; }
+.spec__label.brushed { bottom: 16%; left: -4%; }
+.spec__label.brushed::before { width: 30px; left: 100%; top: 50%; }
+.gal-thumb { opacity: .65; transition: opacity .25s, border-color .25s; }
+.gal-thumb.active, .gal-thumb:hover { opacity: 1; border-color: #999; }
+
+/* ============================================================
+   ACCESSORIES / INSTAGRAM tiles
+   ============================================================ */
+.tile img { transition: transform .8s var(--ease-out); }
+.tile:hover img { transform: scale(1.08); }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* ============================================================
+   PLP — quick view + product card underline + range slider
+   ============================================================ */
+.card-media .watch-svg, .card-media svg { transition: transform .45s var(--ease-out); }
+.card:hover .card-media .watch-svg, .card:hover .card-media svg { transform: scale(1.04); }
+.quick {
+  position: absolute; left: 0; right: 0; bottom: 0; background: rgba(40,40,40,.82); color: #fff;
+  font-size: 13px; letter-spacing: .5px; padding: 12px 0; text-align: center;
+  transform: translateY(100%); transition: transform .45s var(--ease-out);
+}
+.card:hover .quick { transform: none; }
+.card-name { position: relative; display: inline-block; }
+.card-name::after {
+  content: ""; position: absolute; left: 0; bottom: -4px; width: 100%; height: 1px; background: #333;
+  transform: scaleX(.6); opacity: .5;
+}
+
+.range input[type=range] {
+  position: absolute; top: -9px; left: 0; width: 100%; -webkit-appearance: none; background: none; pointer-events: none;
+}
+.range input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: #fff;
+  border: 1px solid #999; box-shadow: 0 1px 4px rgba(0,0,0,.25); pointer-events: auto; cursor: pointer;
+}
+.range input[type=range]::-moz-range-thumb {
+  width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 1px solid #999; pointer-events: auto; cursor: pointer;
+}
